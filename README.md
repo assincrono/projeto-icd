@@ -1,18 +1,28 @@
-## Fontes de dados
+## Fontes dos dados
 
-### Relatórios e estimativas (INCA)
-- [**Controle do câncer de mama no Brasil: dados e números 2025**](https://ninho.inca.gov.br/jspui/bitstream/123456789/17733/1/completo%20controle%20do%20Ca%20de%20mama_2025.pdf) — PDF
-- [**Controle do câncer de mama no Brasil: dados e números 2024**](https://ninho.inca.gov.br/jspui/bitstream/123456789/17002/1/Controle%20do%20c%C3%A2ncer%20de%20mamano%20Brasil%20-%20dados%20e%20n%C3%BAmeros%202024.pdf) — PDF
-- [**Estimativa de incidência de câncer no Brasil**](https://www.gov.br/inca/pt-br/assuntos/cancer/numeros/estimativa) — taxas por UF e capital
+Os dados reúnem **6 fontes primárias** de bases oficiais brasileiras:
 
-### Sistemas de informação (DATASUS / TabNet)
-- [**TabNet**](https://datasus.saude.gov.br/informacoes-de-saude-tabnet/) — painel central de tabulação (exportação em CSV)
-- [**Painel-Oncologia**](http://tabnet.datasus.gov.br/cgi/dhdat.exe?PAINEL_ONCO/PAINEL_ONCOLOGIABR.def) — tempo entre diagnóstico e início do tratamento (Lei dos 60 dias)
-- [**Siscan – Colo do útero e mama**](https://datasus.saude.gov.br/acesso-a-informacao/sistema-de-informacao-do-cancer-siscan-colo-do-utero-e-mama/) — mamografias de rastreamento e diagnósticas
+1. **[Estimativa 2023: incidência de câncer no Brasil](https://www.inca.gov.br/publicacoes/livros/estimativa-2023-incidencia-de-cancer-no-brasil)** (INCA, 2022): número estimado de casos novos e taxas bruta e ajustada de incidência de câncer de mama, por UF, região e Brasil (Tabela 1 do relatório do INCA);
+2. **[Atlas On-line de Mortalidade](https://mortalidade.inca.gov.br/MortalidadeWeb/)** (INCA, 2025): número de óbitos por câncer de mama em mulheres e taxas bruta e ajustada de mortalidade em 2023 (Tabela 2);
+3. **[Sistema de Informações Ambulatoriais do SUS (SIA/SUS)](https://datasus.saude.gov.br/acesso-a-informacao/producao-ambulatorial-sia-sus/)** (Ministério da Saúde/DATASUS, 2025): número de mamografias de rastreamento em mulheres de 50 a 69 anos realizadas no SUS, de 2020 a 2024 (Tabela 4);
+4. **[Pesquisa Nacional de Saúde (PNS) 2013 e 2019](https://sidra.ibge.gov.br/pesquisa/pns)** (IBGE, 2021): percentual de mulheres de 50 a 69 anos que fizeram mamografia há menos de dois anos, por UF (Figura 12), e, na PNS 2019, por escolaridade, cor ou raça e rendimento, incluindo o percentual que nunca fez mamografia (Tabelas 8 e 9; tabelas SIDRA 5491, 5493 e 5494);
+5. **[Painel-Oncologia](http://tabnet.datasus.gov.br/cgi/dhdat.exe?PAINEL_ONCO/PAINEL_ONCOLOGIABR.def)** (Ministério da Saúde/DATASUS, 2025): percentual dos casos de câncer de mama tratados em até 60 dias após o diagnóstico, por UF de residência, de 2020 a 2024 (Figura 26);
+6. **[Cadastro Nacional de Estabelecimentos de Saúde (CNES)](https://datasus.saude.gov.br/cnes-estabelecimentos/)** (Ministério da Saúde/DATASUS, 2025): número de mamógrafos existentes e em uso, por tipo, em dezembro de 2024 (Tabela 13).
 
-### Dados abertos
-- [**Portal de Dados Abertos do SUS (OpenDataSUS)**](https://dadosabertos.saude.gov.br/) — microdados anonimizados em CSV
+Os dados foram obtidos a partir das tabelas compiladas pelo INCA em
+[*Controle do câncer de mama no Brasil: dados e números 2025*](https://ninho.inca.gov.br/jspui/bitstream/123456789/17733/1/completo%20controle%20do%20Ca%20de%20mama_2025.pdf),
+que padroniza essas fontes por UF. O grupo não consultou os sistemas acima diretamente: as referências e os
+anos são os citados pelo próprio relatório. A correspondência entre cada aba da planilha e a tabela ou figura
+do INCA está em `docs/relatorio_de_alteracoes.md`.
 
-### Ferramentas de extração
-- [**datazoom.saude**](https://github.com/datazoompuc/datazoom.saude) — pacote R (Painel-Oncologia e outras bases do DATASUS)
-- [**PySUS**](https://pysus.readthedocs.io/en/latest/) — biblioteca Python para microdados do DATASUS
+## Outras referências consultadas
+
+Os itens abaixo foram consultados durante o planejamento do projeto, mas **não foram usados para extrair
+dados**: nenhum número das tabelas tratadas vem deles.
+
+- [**Controle do câncer de mama no Brasil: dados e números 2024**](https://ninho.inca.gov.br/jspui/bitstream/123456789/17002/1/Controle%20do%20c%C3%A2ncer%20de%20mamano%20Brasil%20-%20dados%20e%20n%C3%BAmeros%202024.pdf) (INCA): edição anterior do relatório, em PDF
+- [**TabNet**](https://datasus.saude.gov.br/informacoes-de-saude-tabnet/) (DATASUS): painel central de tabulação (exportação em CSV)
+- [**Siscan – Colo do útero e mama**](https://datasus.saude.gov.br/acesso-a-informacao/sistema-de-informacao-do-cancer-siscan-colo-do-utero-e-mama/) (DATASUS): mamografias de rastreamento e diagnósticas
+- [**Portal de Dados Abertos do SUS (OpenDataSUS)**](https://dadosabertos.saude.gov.br/): microdados anonimizados em CSV
+- [**datazoom.saude**](https://github.com/datazoompuc/datazoom.saude): pacote R (Painel-Oncologia e outras bases do DATASUS)
+- [**PySUS**](https://pysus.readthedocs.io/en/latest/): biblioteca Python para microdados do DATASUS
