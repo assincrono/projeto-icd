@@ -1,19 +1,21 @@
 ## Fontes dos dados
 
-Os dados reúnem **6 fontes primárias** de bases oficiais brasileiras:
+Os dados reúnem **7 fontes primárias** de bases oficiais brasileiras:
 
 1. **[Estimativa 2023: incidência de câncer no Brasil](https://www.inca.gov.br/publicacoes/livros/estimativa-2023-incidencia-de-cancer-no-brasil)** (INCA, 2022): número estimado de casos novos e taxas bruta e ajustada de incidência de câncer de mama, por UF, região e Brasil (Tabela 1 do relatório do INCA);
 2. **[Atlas On-line de Mortalidade](https://mortalidade.inca.gov.br/MortalidadeWeb/)** (INCA, 2025): número de óbitos por câncer de mama em mulheres e taxas bruta e ajustada de mortalidade em 2023 (Tabela 2);
 3. **[Sistema de Informações Ambulatoriais do SUS (SIA/SUS)](https://datasus.saude.gov.br/acesso-a-informacao/producao-ambulatorial-sia-sus/)** (Ministério da Saúde/DATASUS, 2025): número de mamografias de rastreamento em mulheres de 50 a 69 anos realizadas no SUS, de 2020 a 2024 (Tabela 4);
 4. **[Pesquisa Nacional de Saúde (PNS) 2013 e 2019](https://sidra.ibge.gov.br/pesquisa/pns)** (IBGE, 2021): percentual de mulheres de 50 a 69 anos que fizeram mamografia há menos de dois anos, por UF (Figura 12), e, na PNS 2019, por escolaridade, cor ou raça e rendimento, incluindo o percentual que nunca fez mamografia (Tabelas 8 e 9; tabelas SIDRA 5491, 5493 e 5494);
 5. **[Painel-Oncologia](http://tabnet.datasus.gov.br/cgi/dhdat.exe?PAINEL_ONCO/PAINEL_ONCOLOGIABR.def)** (Ministério da Saúde/DATASUS, 2025): percentual dos casos de câncer de mama tratados em até 60 dias após o diagnóstico, por UF de residência, de 2020 a 2024 (Figura 26);
-6. **[Cadastro Nacional de Estabelecimentos de Saúde (CNES)](https://datasus.saude.gov.br/cnes-estabelecimentos/)** (Ministério da Saúde/DATASUS, 2025): número de mamógrafos existentes e em uso, por tipo, em dezembro de 2024 (Tabela 13).
+6. **[Cadastro Nacional de Estabelecimentos de Saúde (CNES)](https://datasus.saude.gov.br/cnes-estabelecimentos/)** (Ministério da Saúde/DATASUS, 2025): número de mamógrafos existentes e em uso, por tipo, em dezembro de 2024 (Tabela 13);
+7. **[Projeções da População do Brasil e das Unidades da Federação, revisão 2024](https://www.ibge.gov.br/estatisticas/sociais/populacao/9109-projecao-da-populacao.html)** (IBGE, 2024): população feminina por UF e grupo etário de 5 anos, de 2020 a 2024 (tabela "População por sexo e grupos quinquenais", arquivo `dados/original/projecoes_2024_tab2_grupo_quinquenal.xlsx`).
 
-Os dados foram obtidos a partir das tabelas compiladas pelo INCA em
+Os dados das fontes 1 a 6 foram obtidos a partir das tabelas compiladas pelo INCA em
 [*Controle do câncer de mama no Brasil: dados e números 2025*](https://ninho.inca.gov.br/jspui/bitstream/123456789/17733/1/completo%20controle%20do%20Ca%20de%20mama_2025.pdf),
-que padroniza essas fontes por UF. O grupo não consultou os sistemas acima diretamente: as referências e os
+que padroniza essas fontes por UF. O grupo não consultou esses sistemas diretamente: as referências e os
 anos são os citados pelo próprio relatório. A correspondência entre cada aba da planilha e a tabela ou figura
-do INCA está em `docs/relatorio_de_alteracoes.md`.
+do INCA está em `docs/relatorio_de_alteracoes.md`. A fonte 7 foi baixada diretamente do site do IBGE e fornece
+os denominadores por mulher (todas as idades e 50 a 69 anos).
 
 ## Outras referências consultadas
 

@@ -1,13 +1,15 @@
 # Dicionário de dados: Projeto AB2 (ICD)
 
-Tabelas geradas por `notebooks/01_preparacao.ipynb` a partir de `dados/original/Projeto ICD - Dataset.xlsx`.
+Tabelas geradas por `notebooks/01_preparacao.ipynb` a partir de `dados/original/Projeto ICD - Dataset.xlsx` e
+`dados/original/projecoes_2024_tab2_grupo_quinquenal.xlsx` (população, IBGE).
 Todas estão em `dados/tratados/`, como CSV UTF-8, separador vírgula, ponto decimal e sem índice. Campo vazio
 indica valor ausente, o que só ocorre na coluna `observacao`.
 
-**Fontes:** os dados vêm de seis fontes primárias oficiais, obtidas a partir das tabelas compiladas pelo INCA
-em *Controle do câncer de mama no Brasil: dados e números 2025* (detalhes no `README.md`, seção "Fontes dos
-dados"). Na coluna "Fonte", o nome da aba de origem vem primeiro, seguido da fonte primária e da tabela ou
-figura desse relatório em que o valor aparece ("via INCA, Tabela N").
+**Fontes:** os dados vêm de sete fontes primárias oficiais. Seis foram obtidas a partir das tabelas compiladas
+pelo INCA em *Controle do câncer de mama no Brasil: dados e números 2025*, e a população foi baixada
+diretamente do IBGE (detalhes no `README.md`, seção "Fontes dos dados"). Na coluna "Fonte", o nome da aba de
+origem vem primeiro, seguido da fonte primária e da tabela ou figura desse relatório em que o valor aparece
+("via INCA, Tabela N").
 
 Fontes primárias (a citação entre parênteses é a do rodapé da tabela ou figura no relatório do INCA):
 
@@ -19,6 +21,7 @@ Fontes primárias (a citação entre parênteses é a do rodapé da tabela ou fi
 | PNS 2013, PNS 2019 (IBGE) | IBGE, Pesquisa Nacional de Saúde 2013 e 2019 (IBGE 2021a, microdados; IBGE 2021b, SIDRA) |
 | Painel-Oncologia (DATASUS) | DATASUS, Painel-Oncologia Brasil (Brasil 2025c) |
 | CNES (DATASUS) | Cadastro Nacional de Estabelecimentos de Saúde, competência dez/2024 (Brasil 2025b) |
+| Projeções da População (IBGE) | IBGE, *Projeções da População do Brasil e das Unidades da Federação: 2000–2070*, revisão 2024, tabela "População por sexo e grupos quinquenais" (consultada diretamente, não via INCA) |
 
 Abreviações: "p.p." = pontos percentuais; "SM" = salário mínimo; "IC 95%" = intervalo de confiança de 95%.
 
@@ -26,7 +29,7 @@ Abreviações: "p.p." = pontos percentuais; "SM" = salário mínimo; "IC 95%" = 
 
 ## 1. `base_uf.csv`
 
-Uma linha por Unidade da Federação (27 linhas, 21 colunas), sem valores ausentes. As linhas estão ordenadas
+Uma linha por Unidade da Federação (27 linhas, 24 colunas), sem valores ausentes. As linhas estão ordenadas
 por região (Norte, Nordeste, Sudeste, Sul, Centro-Oeste) e, dentro de cada região, por sigla.
 
 | Nome | Descrição | Tipo | Unidade | Período | Fonte |
@@ -48,8 +51,11 @@ por região (Norte, Nordeste, Sudeste, Sul, Centro-Oeste) e, dentro de cada regi
 | `exames_sus_2024` | Número de mamografias de rastreamento em mulheres de 50 a 69 anos realizadas no SUS | inteiro | exames | 2024 | `mamografias_rastreamento_50_69_` (ano = 2024); SIA/SUS (DATASUS), via INCA, Tabela 4 |
 | `mamografos_existentes_2024` | Mamógrafos existentes, todos os tipos (comando simples + estereotaxia + computadorizado), total cadastrado no CNES (não restrito ao SUS; os do SUS estão na Tabela 14, não usada) | inteiro | equipamentos | dez/2024 | `mamografos_uf_cnes_2024` (`existentes_total`); CNES (DATASUS), via INCA, Tabela 13 |
 | `mamografos_em_uso_2024` | Mamógrafos em uso, todos os tipos | inteiro | equipamentos | dez/2024 | `mamografos_uf_cnes_2024` (`em_uso_total`); CNES (DATASUS), via INCA, Tabela 13 |
-| `pop_feminina_estimada` | **Derivado.** População feminina (todas as idades) implícita na estimativa do INCA: `incid_casos / incid_taxa_bruta × 100.000`, arredondada para inteiro. É aproximada, porque os casos são arredondados | inteiro | mulheres | 2023–2025 | derivado de `incid_casos` e `incid_taxa_bruta` |
-| `mamografos_por_100mil_mulheres` | **Derivado.** `mamografos_em_uso_2024 / pop_feminina_estimada × 100.000` (com a população não arredondada), 2 casas decimais. O denominador inclui todas as idades | decimal | equipamentos por 100 mil mulheres | dez/2024 ÷ 2023–2025 | derivado |
+| `pop_feminina_2023` | População feminina residente, todas as idades (soma das 19 faixas etárias). Denominador da mortalidade de 2023 | inteiro | mulheres | 2023 | Projeções da População (IBGE), revisão 2024 |
+| `pop_feminina_2024` | População feminina residente, todas as idades. Ano central da estimativa de incidência 2023–2025 | inteiro | mulheres | 2024 | Projeções da População (IBGE), revisão 2024 |
+| `pop_feminina_50_69_2024` | População feminina de 50 a 69 anos (faixas 50–54, 55–59, 60–64 e 65–69), a população-alvo do rastreamento | inteiro | mulheres | 2024 | Projeções da População (IBGE), revisão 2024 |
+| `mamografos_por_100mil_mulheres_50_69` | **Derivado.** `mamografos_em_uso_2024 / pop_feminina_50_69_2024 × 100.000`, 2 casas decimais. Inclui mamógrafos públicos e privados | decimal | equipamentos por 100 mil mulheres de 50 a 69 anos | dez/2024 | derivado (CNES e IBGE) |
+| `razao_cobertura_sus_2024` | **Derivado.** `exames_sus_2024 / (pop_feminina_50_69_2024 / 2) × 100`, 1 casa decimal. Razão de cobertura do rastreamento no SUS (método do INCA): como a recomendação é um exame a cada 2 anos, metade da população-alvo deveria ser rastreada por ano. Conta exames, não mulheres, e só os do SUS | decimal | % | 2024 | derivado (SIA/SUS e IBGE) |
 | `var_cobertura_2013_2019` | **Derivado.** `cobertura_pns_2019 − cobertura_pns_2013`, 1 casa decimal. Positivo = aumento | decimal | p.p. | 2013→2019 | derivado |
 | `razao_mortalidade_incidencia` | **Derivado.** `mort_taxa_ajustada_2023 / incid_taxa_ajustada`, 3 casas decimais. Indicador grosseiro de letalidade relativa, com períodos diferentes no numerador e no denominador | decimal | adimensional | 2023 ÷ 2023–2025 | derivado |
 
@@ -77,7 +83,7 @@ Formato longo, 551 linhas e 10 colunas. Cada linha corresponde a um indicador ×
 
 ## 3. `exames_sus_2020_2024.csv`
 
-Formato longo, 135 linhas (27 UFs × 5 anos) e 6 colunas. A chave é (`uf_sigla`, `ano`).
+Formato longo, 135 linhas (27 UFs × 5 anos) e 8 colunas. A chave é (`uf_sigla`, `ano`).
 
 | Nome | Descrição | Tipo | Unidade | Período | Fonte |
 |---|---|---|---|---|---|
@@ -87,3 +93,5 @@ Formato longo, 135 linhas (27 UFs × 5 anos) e 6 colunas. A chave é (`uf_sigla`
 | `grupo_comparacao` | Agrupamento do projeto (mesma regra da `base_uf`) | texto | — | — | derivado de `regiao` |
 | `ano` | Ano de realização dos exames | inteiro | ano | 2020–2024 | `mamografias_rastreamento_50_69_` |
 | `n_mamografias_rastreamento_50_69` | Número de mamografias de rastreamento em mulheres de 50 a 69 anos realizadas no SUS | inteiro | exames | 2020–2024 | `mamografias_rastreamento_50_69_`; SIA/SUS (DATASUS), via INCA, Tabela 4 |
+| `pop_feminina_50_69` | População feminina de 50 a 69 anos no mesmo ano | inteiro | mulheres | 2020–2024 | Projeções da População (IBGE), revisão 2024 |
+| `razao_cobertura_sus` | **Derivado.** `n_mamografias_rastreamento_50_69 / (pop_feminina_50_69 / 2) × 100`, 1 casa decimal. Mesma conta de `razao_cobertura_sus_2024` da `base_uf`, ano a ano | decimal | % | 2020–2024 | derivado (SIA/SUS e IBGE) |

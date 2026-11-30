@@ -1,136 +1,136 @@
-uf_sigla,uf_nome,regiao,grupo_comparacao,ano,n_mamografias_rastreamento_50_69
-AC,Acre,Norte,Norte/Nordeste,2020,1690
-AC,Acre,Norte,Norte/Nordeste,2021,1641
-AC,Acre,Norte,Norte/Nordeste,2022,5000
-AC,Acre,Norte,Norte/Nordeste,2023,6225
-AC,Acre,Norte,Norte/Nordeste,2024,7649
-AM,Amazonas,Norte,Norte/Nordeste,2020,10155
-AM,Amazonas,Norte,Norte/Nordeste,2021,13689
-AM,Amazonas,Norte,Norte/Nordeste,2022,13433
-AM,Amazonas,Norte,Norte/Nordeste,2023,19550
-AM,Amazonas,Norte,Norte/Nordeste,2024,20943
-AP,Amapá,Norte,Norte/Nordeste,2020,2512
-AP,Amapá,Norte,Norte/Nordeste,2021,4713
-AP,Amapá,Norte,Norte/Nordeste,2022,5475
-AP,Amapá,Norte,Norte/Nordeste,2023,5735
-AP,Amapá,Norte,Norte/Nordeste,2024,3613
-PA,Pará,Norte,Norte/Nordeste,2020,28012
-PA,Pará,Norte,Norte/Nordeste,2021,29744
-PA,Pará,Norte,Norte/Nordeste,2022,37293
-PA,Pará,Norte,Norte/Nordeste,2023,37819
-PA,Pará,Norte,Norte/Nordeste,2024,37334
-RO,Rondônia,Norte,Norte/Nordeste,2020,4286
-RO,Rondônia,Norte,Norte/Nordeste,2021,6262
-RO,Rondônia,Norte,Norte/Nordeste,2022,11007
-RO,Rondônia,Norte,Norte/Nordeste,2023,7678
-RO,Rondônia,Norte,Norte/Nordeste,2024,9274
-RR,Roraima,Norte,Norte/Nordeste,2020,1374
-RR,Roraima,Norte,Norte/Nordeste,2021,4419
-RR,Roraima,Norte,Norte/Nordeste,2022,6199
-RR,Roraima,Norte,Norte/Nordeste,2023,6043
-RR,Roraima,Norte,Norte/Nordeste,2024,6147
-TO,Tocantins,Norte,Norte/Nordeste,2020,3092
-TO,Tocantins,Norte,Norte/Nordeste,2021,4902
-TO,Tocantins,Norte,Norte/Nordeste,2022,4505
-TO,Tocantins,Norte,Norte/Nordeste,2023,4161
-TO,Tocantins,Norte,Norte/Nordeste,2024,4392
-AL,Alagoas,Nordeste,Norte/Nordeste,2020,32192
-AL,Alagoas,Nordeste,Norte/Nordeste,2021,44868
-AL,Alagoas,Nordeste,Norte/Nordeste,2022,46892
-AL,Alagoas,Nordeste,Norte/Nordeste,2023,36280
-AL,Alagoas,Nordeste,Norte/Nordeste,2024,38876
-BA,Bahia,Nordeste,Norte/Nordeste,2020,106029
-BA,Bahia,Nordeste,Norte/Nordeste,2021,178297
-BA,Bahia,Nordeste,Norte/Nordeste,2022,189898
-BA,Bahia,Nordeste,Norte/Nordeste,2023,218271
-BA,Bahia,Nordeste,Norte/Nordeste,2024,248253
-CE,Ceará,Nordeste,Norte/Nordeste,2020,31676
-CE,Ceará,Nordeste,Norte/Nordeste,2021,44303
-CE,Ceará,Nordeste,Norte/Nordeste,2022,65615
-CE,Ceará,Nordeste,Norte/Nordeste,2023,77301
-CE,Ceará,Nordeste,Norte/Nordeste,2024,77843
-MA,Maranhão,Nordeste,Norte/Nordeste,2020,17954
-MA,Maranhão,Nordeste,Norte/Nordeste,2021,32907
-MA,Maranhão,Nordeste,Norte/Nordeste,2022,45896
-MA,Maranhão,Nordeste,Norte/Nordeste,2023,37066
-MA,Maranhão,Nordeste,Norte/Nordeste,2024,34594
-PB,Paraíba,Nordeste,Norte/Nordeste,2020,22261
-PB,Paraíba,Nordeste,Norte/Nordeste,2021,32516
-PB,Paraíba,Nordeste,Norte/Nordeste,2022,35534
-PB,Paraíba,Nordeste,Norte/Nordeste,2023,37319
-PB,Paraíba,Nordeste,Norte/Nordeste,2024,39623
-PE,Pernambuco,Nordeste,Norte/Nordeste,2020,61929
-PE,Pernambuco,Nordeste,Norte/Nordeste,2021,100417
-PE,Pernambuco,Nordeste,Norte/Nordeste,2022,106377
-PE,Pernambuco,Nordeste,Norte/Nordeste,2023,110314
-PE,Pernambuco,Nordeste,Norte/Nordeste,2024,107169
-PI,Piauí,Nordeste,Norte/Nordeste,2020,15948
-PI,Piauí,Nordeste,Norte/Nordeste,2021,28982
-PI,Piauí,Nordeste,Norte/Nordeste,2022,32056
-PI,Piauí,Nordeste,Norte/Nordeste,2023,55509
-PI,Piauí,Nordeste,Norte/Nordeste,2024,51882
-RN,Rio Grande do Norte,Nordeste,Norte/Nordeste,2020,21922
-RN,Rio Grande do Norte,Nordeste,Norte/Nordeste,2021,31086
-RN,Rio Grande do Norte,Nordeste,Norte/Nordeste,2022,36055
-RN,Rio Grande do Norte,Nordeste,Norte/Nordeste,2023,42939
-RN,Rio Grande do Norte,Nordeste,Norte/Nordeste,2024,43852
-SE,Sergipe,Nordeste,Norte/Nordeste,2020,13365
-SE,Sergipe,Nordeste,Norte/Nordeste,2021,25304
-SE,Sergipe,Nordeste,Norte/Nordeste,2022,28086
-SE,Sergipe,Nordeste,Norte/Nordeste,2023,29796
-SE,Sergipe,Nordeste,Norte/Nordeste,2024,30986
-ES,Espírito Santo,Sudeste,Sul/Sudeste,2020,31548
-ES,Espírito Santo,Sudeste,Sul/Sudeste,2021,41750
-ES,Espírito Santo,Sudeste,Sul/Sudeste,2022,50556
-ES,Espírito Santo,Sudeste,Sul/Sudeste,2023,56643
-ES,Espírito Santo,Sudeste,Sul/Sudeste,2024,59751
-MG,Minas Gerais,Sudeste,Sul/Sudeste,2020,163801
-MG,Minas Gerais,Sudeste,Sul/Sudeste,2021,221687
-MG,Minas Gerais,Sudeste,Sul/Sudeste,2022,274970
-MG,Minas Gerais,Sudeste,Sul/Sudeste,2023,268457
-MG,Minas Gerais,Sudeste,Sul/Sudeste,2024,249625
-RJ,Rio de Janeiro,Sudeste,Sul/Sudeste,2020,80572
-RJ,Rio de Janeiro,Sudeste,Sul/Sudeste,2021,122699
-RJ,Rio de Janeiro,Sudeste,Sul/Sudeste,2022,150407
-RJ,Rio de Janeiro,Sudeste,Sul/Sudeste,2023,178778
-RJ,Rio de Janeiro,Sudeste,Sul/Sudeste,2024,200001
-SP,São Paulo,Sudeste,Sul/Sudeste,2020,477987
-SP,São Paulo,Sudeste,Sul/Sudeste,2021,608648
-SP,São Paulo,Sudeste,Sul/Sudeste,2022,785111
-SP,São Paulo,Sudeste,Sul/Sudeste,2023,774442
-SP,São Paulo,Sudeste,Sul/Sudeste,2024,789881
-PR,Paraná,Sul,Sul/Sudeste,2020,111375
-PR,Paraná,Sul,Sul/Sudeste,2021,146128
-PR,Paraná,Sul,Sul/Sudeste,2022,198484
-PR,Paraná,Sul,Sul/Sudeste,2023,210543
-PR,Paraná,Sul,Sul/Sudeste,2024,181710
-RS,Rio Grande do Sul,Sul,Sul/Sudeste,2020,130188
-RS,Rio Grande do Sul,Sul,Sul/Sudeste,2021,164927
-RS,Rio Grande do Sul,Sul,Sul/Sudeste,2022,199127
-RS,Rio Grande do Sul,Sul,Sul/Sudeste,2023,205469
-RS,Rio Grande do Sul,Sul,Sul/Sudeste,2024,190337
-SC,Santa Catarina,Sul,Sul/Sudeste,2020,51440
-SC,Santa Catarina,Sul,Sul/Sudeste,2021,77425
-SC,Santa Catarina,Sul,Sul/Sudeste,2022,93630
-SC,Santa Catarina,Sul,Sul/Sudeste,2023,101272
-SC,Santa Catarina,Sul,Sul/Sudeste,2024,92798
-DF,Distrito Federal,Centro-Oeste,Centro-Oeste,2020,5085
-DF,Distrito Federal,Centro-Oeste,Centro-Oeste,2021,8023
-DF,Distrito Federal,Centro-Oeste,Centro-Oeste,2022,7800
-DF,Distrito Federal,Centro-Oeste,Centro-Oeste,2023,19964
-DF,Distrito Federal,Centro-Oeste,Centro-Oeste,2024,15656
-GO,Goiás,Centro-Oeste,Centro-Oeste,2020,25331
-GO,Goiás,Centro-Oeste,Centro-Oeste,2021,42304
-GO,Goiás,Centro-Oeste,Centro-Oeste,2022,54993
-GO,Goiás,Centro-Oeste,Centro-Oeste,2023,60571
-GO,Goiás,Centro-Oeste,Centro-Oeste,2024,58578
-MS,Mato Grosso do Sul,Centro-Oeste,Centro-Oeste,2020,13279
-MS,Mato Grosso do Sul,Centro-Oeste,Centro-Oeste,2021,24917
-MS,Mato Grosso do Sul,Centro-Oeste,Centro-Oeste,2022,32781
-MS,Mato Grosso do Sul,Centro-Oeste,Centro-Oeste,2023,28520
-MS,Mato Grosso do Sul,Centro-Oeste,Centro-Oeste,2024,31450
-MT,Mato Grosso,Centro-Oeste,Centro-Oeste,2020,8274
-MT,Mato Grosso,Centro-Oeste,Centro-Oeste,2021,12725
-MT,Mato Grosso,Centro-Oeste,Centro-Oeste,2022,26577
-MT,Mato Grosso,Centro-Oeste,Centro-Oeste,2023,24382
-MT,Mato Grosso,Centro-Oeste,Centro-Oeste,2024,21981
+uf_sigla,uf_nome,regiao,grupo_comparacao,ano,n_mamografias_rastreamento_50_69,pop_feminina_50_69,razao_cobertura_sus
+AC,Acre,Norte,Norte/Nordeste,2020,1690,55724,6.1
+AC,Acre,Norte,Norte/Nordeste,2021,1641,57547,5.7
+AC,Acre,Norte,Norte/Nordeste,2022,5000,59468,16.8
+AC,Acre,Norte,Norte/Nordeste,2023,6225,61568,20.2
+AC,Acre,Norte,Norte/Nordeste,2024,7649,63748,24.0
+AM,Amazonas,Norte,Norte/Nordeste,2020,10155,267282,7.6
+AM,Amazonas,Norte,Norte/Nordeste,2021,13689,276300,9.9
+AM,Amazonas,Norte,Norte/Nordeste,2022,13433,286255,9.4
+AM,Amazonas,Norte,Norte/Nordeste,2023,19550,297567,13.1
+AM,Amazonas,Norte,Norte/Nordeste,2024,20943,309250,13.5
+AP,Amapá,Norte,Norte/Nordeste,2020,2512,48028,10.5
+AP,Amapá,Norte,Norte/Nordeste,2021,4713,50111,18.8
+AP,Amapá,Norte,Norte/Nordeste,2022,5475,52287,20.9
+AP,Amapá,Norte,Norte/Nordeste,2023,5735,54646,21.0
+AP,Amapá,Norte,Norte/Nordeste,2024,3613,57111,12.7
+PA,Pará,Norte,Norte/Nordeste,2020,28012,612760,9.1
+PA,Pará,Norte,Norte/Nordeste,2021,29744,632652,9.4
+PA,Pará,Norte,Norte/Nordeste,2022,37293,653408,11.4
+PA,Pará,Norte,Norte/Nordeste,2023,37819,675409,11.2
+PA,Pará,Norte,Norte/Nordeste,2024,37334,697888,10.7
+RO,Rondônia,Norte,Norte/Nordeste,2020,4286,144504,5.9
+RO,Rondônia,Norte,Norte/Nordeste,2021,6262,149027,8.4
+RO,Rondônia,Norte,Norte/Nordeste,2022,11007,153637,14.3
+RO,Rondônia,Norte,Norte/Nordeste,2023,7678,158625,9.7
+RO,Rondônia,Norte,Norte/Nordeste,2024,9274,163533,11.3
+RR,Roraima,Norte,Norte/Nordeste,2020,1374,38420,7.2
+RR,Roraima,Norte,Norte/Nordeste,2021,4419,40095,22.0
+RR,Roraima,Norte,Norte/Nordeste,2022,6199,42057,29.5
+RR,Roraima,Norte,Norte/Nordeste,2023,6043,44364,27.2
+RR,Roraima,Norte,Norte/Nordeste,2024,6147,46738,26.3
+TO,Tocantins,Norte,Norte/Nordeste,2020,3092,122365,5.1
+TO,Tocantins,Norte,Norte/Nordeste,2021,4902,126224,7.8
+TO,Tocantins,Norte,Norte/Nordeste,2022,4505,130167,6.9
+TO,Tocantins,Norte,Norte/Nordeste,2023,4161,134442,6.2
+TO,Tocantins,Norte,Norte/Nordeste,2024,4392,138829,6.3
+AL,Alagoas,Nordeste,Norte/Nordeste,2020,32192,294744,21.8
+AL,Alagoas,Nordeste,Norte/Nordeste,2021,44868,301828,29.7
+AL,Alagoas,Nordeste,Norte/Nordeste,2022,46892,309018,30.3
+AL,Alagoas,Nordeste,Norte/Nordeste,2023,36280,316593,22.9
+AL,Alagoas,Nordeste,Norte/Nordeste,2024,38876,324289,24.0
+BA,Bahia,Nordeste,Norte/Nordeste,2020,106029,1421288,14.9
+BA,Bahia,Nordeste,Norte/Nordeste,2021,178297,1456634,24.5
+BA,Bahia,Nordeste,Norte/Nordeste,2022,189898,1492653,25.4
+BA,Bahia,Nordeste,Norte/Nordeste,2023,218271,1529782,28.5
+BA,Bahia,Nordeste,Norte/Nordeste,2024,248253,1566766,31.7
+CE,Ceará,Nordeste,Norte/Nordeste,2020,31676,862659,7.3
+CE,Ceará,Nordeste,Norte/Nordeste,2021,44303,883392,10.0
+CE,Ceará,Nordeste,Norte/Nordeste,2022,65615,904324,14.5
+CE,Ceará,Nordeste,Norte/Nordeste,2023,77301,926402,16.7
+CE,Ceará,Nordeste,Norte/Nordeste,2024,77843,948558,16.4
+MA,Maranhão,Nordeste,Norte/Nordeste,2020,17954,547477,6.6
+MA,Maranhão,Nordeste,Norte/Nordeste,2021,32907,560749,11.7
+MA,Maranhão,Nordeste,Norte/Nordeste,2022,45896,574156,16.0
+MA,Maranhão,Nordeste,Norte/Nordeste,2023,37066,588097,12.6
+MA,Maranhão,Nordeste,Norte/Nordeste,2024,34594,602365,11.5
+PB,Paraíba,Nordeste,Norte/Nordeste,2020,22261,399596,11.1
+PB,Paraíba,Nordeste,Norte/Nordeste,2021,32516,408533,15.9
+PB,Paraíba,Nordeste,Norte/Nordeste,2022,35534,417696,17.0
+PB,Paraíba,Nordeste,Norte/Nordeste,2023,37319,427541,17.5
+PB,Paraíba,Nordeste,Norte/Nordeste,2024,39623,437632,18.1
+PE,Pernambuco,Nordeste,Norte/Nordeste,2020,61929,934213,13.3
+PE,Pernambuco,Nordeste,Norte/Nordeste,2021,100417,955090,21.0
+PE,Pernambuco,Nordeste,Norte/Nordeste,2022,106377,976712,21.8
+PE,Pernambuco,Nordeste,Norte/Nordeste,2023,110314,999685,22.1
+PE,Pernambuco,Nordeste,Norte/Nordeste,2024,107169,1022755,21.0
+PI,Piauí,Nordeste,Norte/Nordeste,2020,15948,316026,10.1
+PI,Piauí,Nordeste,Norte/Nordeste,2021,28982,322706,18.0
+PI,Piauí,Nordeste,Norte/Nordeste,2022,32056,329457,19.5
+PI,Piauí,Nordeste,Norte/Nordeste,2023,55509,336653,33.0
+PI,Piauí,Nordeste,Norte/Nordeste,2024,51882,344031,30.2
+RN,Rio Grande do Norte,Nordeste,Norte/Nordeste,2020,21922,336695,13.0
+RN,Rio Grande do Norte,Nordeste,Norte/Nordeste,2021,31086,344904,18.0
+RN,Rio Grande do Norte,Nordeste,Norte/Nordeste,2022,36055,353223,20.4
+RN,Rio Grande do Norte,Nordeste,Norte/Nordeste,2023,42939,361898,23.7
+RN,Rio Grande do Norte,Nordeste,Norte/Nordeste,2024,43852,370464,23.7
+SE,Sergipe,Nordeste,Norte/Nordeste,2020,13365,210010,12.7
+SE,Sergipe,Nordeste,Norte/Nordeste,2021,25304,216383,23.4
+SE,Sergipe,Nordeste,Norte/Nordeste,2022,28086,222891,25.2
+SE,Sergipe,Nordeste,Norte/Nordeste,2023,29796,229605,26.0
+SE,Sergipe,Nordeste,Norte/Nordeste,2024,30986,236245,26.2
+ES,Espírito Santo,Sudeste,Sul/Sudeste,2020,31548,422368,14.9
+ES,Espírito Santo,Sudeste,Sul/Sudeste,2021,41750,431320,19.4
+ES,Espírito Santo,Sudeste,Sul/Sudeste,2022,50556,440126,23.0
+ES,Espírito Santo,Sudeste,Sul/Sudeste,2023,56643,449195,25.2
+ES,Espírito Santo,Sudeste,Sul/Sudeste,2024,59751,457927,26.1
+MG,Minas Gerais,Sudeste,Sul/Sudeste,2020,163801,2336908,14.0
+MG,Minas Gerais,Sudeste,Sul/Sudeste,2021,221687,2378905,18.6
+MG,Minas Gerais,Sudeste,Sul/Sudeste,2022,274970,2418649,22.7
+MG,Minas Gerais,Sudeste,Sul/Sudeste,2023,268457,2459982,21.8
+MG,Minas Gerais,Sudeste,Sul/Sudeste,2024,249625,2499653,20.0
+RJ,Rio de Janeiro,Sudeste,Sul/Sudeste,2020,80572,2072936,7.8
+RJ,Rio de Janeiro,Sudeste,Sul/Sudeste,2021,122699,2094548,11.7
+RJ,Rio de Janeiro,Sudeste,Sul/Sudeste,2022,150407,2116857,14.2
+RJ,Rio de Janeiro,Sudeste,Sul/Sudeste,2023,178778,2141892,16.7
+RJ,Rio de Janeiro,Sudeste,Sul/Sudeste,2024,200001,2165806,18.5
+SP,São Paulo,Sudeste,Sul/Sudeste,2020,477987,5082858,18.8
+SP,São Paulo,Sudeste,Sul/Sudeste,2021,608648,5171843,23.5
+SP,São Paulo,Sudeste,Sul/Sudeste,2022,785111,5258930,29.9
+SP,São Paulo,Sudeste,Sul/Sudeste,2023,774442,5351312,28.9
+SP,São Paulo,Sudeste,Sul/Sudeste,2024,789881,5439495,29.0
+PR,Paraná,Sul,Sul/Sudeste,2020,111375,1281249,17.4
+PR,Paraná,Sul,Sul/Sudeste,2021,146128,1308259,22.3
+PR,Paraná,Sul,Sul/Sudeste,2022,198484,1333337,29.8
+PR,Paraná,Sul,Sul/Sudeste,2023,210543,1359209,31.0
+PR,Paraná,Sul,Sul/Sudeste,2024,181710,1383416,26.3
+RS,Rio Grande do Sul,Sul,Sul/Sudeste,2020,130188,1379603,18.9
+RS,Rio Grande do Sul,Sul,Sul/Sudeste,2021,164927,1389441,23.7
+RS,Rio Grande do Sul,Sul,Sul/Sudeste,2022,199127,1397029,28.5
+RS,Rio Grande do Sul,Sul,Sul/Sudeste,2023,205469,1404869,29.3
+RS,Rio Grande do Sul,Sul,Sul/Sudeste,2024,190337,1411167,27.0
+SC,Santa Catarina,Sul,Sul/Sudeste,2020,51440,809323,12.7
+SC,Santa Catarina,Sul,Sul/Sudeste,2021,77425,830806,18.6
+SC,Santa Catarina,Sul,Sul/Sudeste,2022,93630,851516,22.0
+SC,Santa Catarina,Sul,Sul/Sudeste,2023,101272,872672,23.2
+SC,Santa Catarina,Sul,Sul/Sudeste,2024,92798,893283,20.8
+DF,Distrito Federal,Centro-Oeste,Centro-Oeste,2020,5085,280986,3.6
+DF,Distrito Federal,Centro-Oeste,Centro-Oeste,2021,8023,290025,5.5
+DF,Distrito Federal,Centro-Oeste,Centro-Oeste,2022,7800,299413,5.2
+DF,Distrito Federal,Centro-Oeste,Centro-Oeste,2023,19964,309490,12.9
+DF,Distrito Federal,Centro-Oeste,Centro-Oeste,2024,15656,319800,9.8
+GO,Goiás,Centro-Oeste,Centro-Oeste,2020,25331,685368,7.4
+GO,Goiás,Centro-Oeste,Centro-Oeste,2021,42304,706624,12.0
+GO,Goiás,Centro-Oeste,Centro-Oeste,2022,54993,728176,15.1
+GO,Goiás,Centro-Oeste,Centro-Oeste,2023,60571,751308,16.1
+GO,Goiás,Centro-Oeste,Centro-Oeste,2024,58578,774492,15.1
+MS,Mato Grosso do Sul,Centro-Oeste,Centro-Oeste,2020,13279,269971,9.8
+MS,Mato Grosso do Sul,Centro-Oeste,Centro-Oeste,2021,24917,276449,18.0
+MS,Mato Grosso do Sul,Centro-Oeste,Centro-Oeste,2022,32781,282684,23.2
+MS,Mato Grosso do Sul,Centro-Oeste,Centro-Oeste,2023,28520,289157,19.7
+MS,Mato Grosso do Sul,Centro-Oeste,Centro-Oeste,2024,31450,295339,21.3
+MT,Mato Grosso,Centro-Oeste,Centro-Oeste,2020,8274,305993,5.4
+MT,Mato Grosso,Centro-Oeste,Centro-Oeste,2021,12725,316649,8.0
+MT,Mato Grosso,Centro-Oeste,Centro-Oeste,2022,26577,327589,16.2
+MT,Mato Grosso,Centro-Oeste,Centro-Oeste,2023,24382,339354,14.4
+MT,Mato Grosso,Centro-Oeste,Centro-Oeste,2024,21981,351199,12.5
