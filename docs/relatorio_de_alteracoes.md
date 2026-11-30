@@ -8,21 +8,44 @@ sem intervenção manual. O dicionário das colunas está em `docs/dicionario_de
 
 * **Arquivo de entrada:** `dados/original/Projeto ICD - Dataset.xlsx`, com 8 abas. Esse arquivo **não é
   alterado**: o notebook só o lê, e todas as correções acontecem em memória.
-* **Como foi produzido:** transcrição manual, feita pelo grupo, de tabelas e figuras do relatório do INCA
+* **Como foi produzido:** transcrição feita com auxílio de IA (Claude), a partir de capturas de tela do PDF, e
+  conferida pelo grupo contra o texto do PDF. A transcrição cobre tabelas e figuras do relatório do INCA
   *Controle do câncer de mama no Brasil: dados e números 2025* (PDF em
   `dados/original/completo controle do Ca de mama_2025.pdf`). Os números foram digitados com ponto decimal.
-* **Correspondência entre abas e fonte:**
 
-| Aba | Tabela/figura do INCA 2025 | Base primária | Níveis | Linhas |
-|---|---|---|---|---|
-| `incidencia_mama_inca_2023_2025` | Tabela 1 | Estimativa 2023 (INCA 2022a) | UF, região, Brasil | 33 |
-| `mortalidade_mama_uf_2023` | Tabela 2 | Atlas on-line de mortalidade (INCA 2025a) | UF, região, Brasil | 33 |
-| `cobertura_mamografia_uf_pns_201` | Figura 12 | PNS 2013 e 2019 (IBGE 2021b) | UF, Brasil | 56 |
-| `tratamento_ate_60_dias_uf_2020_` | Figura 26 | Painel-Oncologia (Brasil 2025c) | UF | 27 |
-| `mamografias_rastreamento_50_69_` | Tabela 4 | SIA/SUS (Brasil 2025f) | UF, região, Brasil | 165 |
-| `mamografos_uf_cnes_2024` | Tabela 13 | CNES dez/2024 (Brasil 2025b) | UF, região, Brasil | 33 |
-| `cobertura_mamografia_pns2019_an` | Tabela 8 | PNS 2019 (IBGE 2021a; SIDRA 5491, 5493, 5494) | UF, região, Brasil | 462 |
-| `nunca_fez_mamografia_pns2019_an` | Tabela 9 | PNS 2019 (IBGE 2021a) | região, Brasil | 90 |
+Os dados reúnem **6 fontes primárias** de bases oficiais brasileiras:
+
+1. **Estimativa 2023: incidência de câncer no Brasil** (INCA, 2022): número estimado de casos novos e taxas
+   bruta e ajustada de incidência de câncer de mama, por UF, região e Brasil;
+2. **Atlas On-line de Mortalidade** (INCA, 2025): número de óbitos por câncer de mama em mulheres e taxas bruta
+   e ajustada de mortalidade em 2023;
+3. **Sistema de Informações Ambulatoriais do SUS (SIA/SUS)** (Ministério da Saúde/DATASUS, 2025): número de
+   mamografias de rastreamento em mulheres de 50 a 69 anos realizadas no SUS, de 2020 a 2024;
+4. **Pesquisa Nacional de Saúde (PNS) 2013 e 2019** (IBGE, 2021): percentual de mulheres de 50 a 69 anos que
+   fizeram mamografia há menos de dois anos, por UF e, na PNS 2019, por escolaridade, cor ou raça e
+   rendimento, incluindo o percentual que nunca fez mamografia;
+5. **Painel-Oncologia** (Ministério da Saúde/DATASUS, 2025): percentual dos casos de câncer de mama tratados
+   em até 60 dias após o diagnóstico, por UF de residência, de 2020 a 2024;
+6. **Cadastro Nacional de Estabelecimentos de Saúde (CNES)** (Ministério da Saúde/DATASUS, 2025): número de
+   mamógrafos existentes e em uso, por tipo, em dezembro de 2024.
+
+Os dados foram obtidos a partir das tabelas compiladas pelo INCA em *Controle do câncer de mama no Brasil:
+dados e números 2025*, que padroniza essas fontes por UF. O grupo não consultou os sistemas primários
+diretamente.
+
+**Aba → tabela/figura do INCA → fonte primária.** A coluna "Citação no INCA" reproduz o rodapé ("Fonte: ...")
+da tabela ou figura no relatório; a entrada completa está na lista de referências do PDF.
+
+| Aba | Tabela/figura do INCA 2025 | Fonte primária | Citação no INCA | Níveis | Linhas |
+|---|---|---|---|---|---|
+| `incidencia_mama_inca_2023_2025` | Tabela 1 | Estimativa 2023 de incidência (INCA) | INCA 2022a | UF, região, Brasil | 33 |
+| `mortalidade_mama_uf_2023` | Tabela 2 | Atlas On-line de Mortalidade (INCA) | INCA 2025a | UF, região, Brasil | 33 |
+| `cobertura_mamografia_uf_pns_201` | Figura 12 | PNS 2013 e 2019 (IBGE) | IBGE 2021b (PNS no SIDRA) | UF, Brasil | 56 |
+| `tratamento_ate_60_dias_uf_2020_` | Figura 26 | Painel-Oncologia (DATASUS) | Brasil 2025c | UF | 27 |
+| `mamografias_rastreamento_50_69_` | Tabela 4 | SIA/SUS (DATASUS) | Brasil 2025f | UF, região, Brasil | 165 |
+| `mamografos_uf_cnes_2024` | Tabela 13 | CNES, competência dez/2024 (DATASUS) | Brasil 2025b | UF, região, Brasil | 33 |
+| `cobertura_mamografia_pns2019_an` | Tabela 8 | PNS 2019 (IBGE) | IBGE 2021a; tabelas SIDRA 5491, 5493 e 5494 | UF, região, Brasil | 462 |
+| `nunca_fez_mamografia_pns2019_an` | Tabela 9 | PNS 2019 (IBGE) | IBGE 2021a (PNS, microdados) | região, Brasil | 90 |
 
 Os nomes das abas e das colunas foram conferidos no notebook com `assert` e correspondem ao planejado.
 
@@ -213,9 +236,10 @@ tabelas (são tabelas de UF). Essas linhas foram usadas apenas nas conferências
 
 ## 8. Ética
 
-* **Dados públicos e agregados:** todos os números vêm de um relatório público do INCA, que por sua vez usa
-  bases oficiais de acesso aberto (Estimativa INCA, SIM/Atlas de Mortalidade, SIA/SUS, CNES,
-  Painel-Oncologia e PNS/IBGE).
+* **Dados públicos e agregados:** todos os números vêm de seis fontes primárias oficiais de acesso aberto
+  (Estimativa 2023 de incidência e Atlas On-line de Mortalidade, do INCA; SIA/SUS, Painel-Oncologia e CNES,
+  do DATASUS; e PNS, do IBGE), obtidas a partir das tabelas compiladas pelo INCA no relatório público
+  *Controle do câncer de mama no Brasil: dados e números 2025* (seção 1).
 * **Sem dados pessoais:** a menor unidade é a UF (ou o subgrupo populacional da PNS por UF). Não há
   registros individuais, nomes, datas de nascimento nem qualquer dado que permita identificar pessoas. Por
   isso, a LGPD, que trata de dados pessoais, não incide sobre esta base.
