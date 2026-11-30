@@ -129,7 +129,7 @@ Todas passaram na execução completa do notebook.
 
 * **Incidência: taxas ajustadas regionais repetidas.** As taxas ajustadas de três regiões são idênticas às de
   uma UF da mesma região: Norte = Roraima (27,73), Nordeste = Sergipe (42,11) e Sul = Paraná (41,06). O mesmo
-  ocorre no PDF, então provavelmente é um erro do relatório, não da transcrição. O notebook localiza
+  ocorre no PDF, então provavelmente é um erro do relatório, não da planilha. O notebook localiza
   exatamente essas três coincidências. **Essas taxas regionais não são usadas**: as saídas não trazem linhas
   de região para incidência, e comparações regionais de incidência ajustada devem ser evitadas ou feitas
   com ressalva.

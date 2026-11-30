@@ -7,7 +7,7 @@ indica valor ausente, o que só ocorre na coluna `observacao`.
 **Fontes:** os dados vêm de seis fontes primárias oficiais, obtidas a partir das tabelas compiladas pelo INCA
 em *Controle do câncer de mama no Brasil: dados e números 2025* (detalhes no `README.md`, seção "Fontes dos
 dados"). Na coluna "Fonte", o nome da aba de origem vem primeiro, seguido da fonte primária e da tabela ou
-figura desse relatório de onde o valor foi transcrito ("via INCA, Tabela N").
+figura desse relatório em que o valor aparece ("via INCA, Tabela N").
 
 Fontes primárias (a citação entre parênteses é a do rodapé da tabela ou figura no relatório do INCA):
 
@@ -71,7 +71,7 @@ Formato longo, 551 linhas e 10 colunas. Cada linha corresponde a um indicador ×
 | `percentual` | Percentual de mulheres de 50 a 69 anos no subgrupo com o desfecho do `indicador` (renomeado de `pct_mamografia_ultimos_2_anos` / `pct_nunca_fez_mamografia`) | decimal | % | 2019 | idem: PNS 2019 (IBGE), via INCA, Tabelas 8 e 9 (para a Tabela 8, o INCA cita as tabelas SIDRA 5491, 5493 e 5494) |
 | `ic95_inferior` | Limite inferior do IC 95% do `percentual` | decimal | % | 2019 | idem |
 | `ic95_superior` | Limite superior do IC 95% do `percentual` | decimal | % | 2019 | idem |
-| `observacao` | Nota da transcrição, mantida sem alteração: "Valor em cinza na fonte" (4 linhas, UFs do Centro-Oeste) ou "Na fonte aparece um dígito extra junto ao valor (...)" (8 linhas). Vazio nas demais | texto | — | — | idem (anotação do grupo) |
+| `observacao` | Nota da planilha original, mantida sem alteração: "Valor em cinza na fonte" (4 linhas, UFs do Centro-Oeste) ou "Na fonte aparece um dígito extra junto ao valor (...)" (8 linhas). Vazio nas demais | texto | — | — | idem (anotação do grupo) |
 
 ---
 
