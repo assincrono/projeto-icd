@@ -1,6 +1,7 @@
 # Relatório de alterações: preparação dos dados do Projeto AB2 (ICD)
 
-Este relatório descreve como a planilha original foi transformada nas três tabelas tratadas. Todo o
+Este relatório descreve como a planilha original e a projeção da população do IBGE foram transformadas nas
+três tabelas tratadas. Todo o
 processo está em `notebooks/01_preparacao.ipynb`, que roda do início ao fim ("Reiniciar e executar tudo")
 sem intervenção manual. O dicionário das colunas está em `docs/dicionario_de_dados.md`.
 
@@ -12,8 +13,12 @@ sem intervenção manual. O dicionário das colunas está em `docs/dicionario_de
   conferida pelo grupo contra o texto do PDF. A transcrição cobre tabelas e figuras do relatório do INCA
   *Controle do câncer de mama no Brasil: dados e números 2025* (PDF em
   `dados/original/completo controle do Ca de mama_2025.pdf`). Os números foram digitados com ponto decimal.
+* **Segundo arquivo de entrada:** `dados/original/projecoes_2024_tab2_grupo_quinquenal.xlsx`, baixado do site
+  do IBGE (Projeções da População, edição 2024, tabela "População por sexo e grupos quinquenais") e guardado
+  sem edição. Traz Brasil, regiões e as 27 UFs, por sexo e grupo etário de 5 anos, de 2000 a 2070. Também
+  **não é alterado**.
 
-Os dados reúnem **6 fontes primárias** de bases oficiais brasileiras:
+Os dados reúnem **7 fontes primárias** de bases oficiais brasileiras:
 
 1. **Estimativa 2023: incidência de câncer no Brasil** (INCA, 2022): número estimado de casos novos e taxas
    bruta e ajustada de incidência de câncer de mama, por UF, região e Brasil;
@@ -27,11 +32,13 @@ Os dados reúnem **6 fontes primárias** de bases oficiais brasileiras:
 5. **Painel-Oncologia** (Ministério da Saúde/DATASUS, 2025): percentual dos casos de câncer de mama tratados
    em até 60 dias após o diagnóstico, por UF de residência, de 2020 a 2024;
 6. **Cadastro Nacional de Estabelecimentos de Saúde (CNES)** (Ministério da Saúde/DATASUS, 2025): número de
-   mamógrafos existentes e em uso, por tipo, em dezembro de 2024.
+   mamógrafos existentes e em uso, por tipo, em dezembro de 2024;
+7. **Projeções da População do Brasil e das Unidades da Federação, revisão 2024** (IBGE, 2024): população
+   feminina por UF e grupo etário de 5 anos, de 2020 a 2024.
 
-Os dados foram obtidos a partir das tabelas compiladas pelo INCA em *Controle do câncer de mama no Brasil:
-dados e números 2025*, que padroniza essas fontes por UF. O grupo não consultou os sistemas primários
-diretamente.
+Os dados das fontes 1 a 6 foram obtidos a partir das tabelas compiladas pelo INCA em *Controle do câncer de
+mama no Brasil: dados e números 2025*, que padroniza essas fontes por UF. O grupo não consultou esses sistemas
+diretamente. A fonte 7 foi baixada diretamente do IBGE e fornece os denominadores por mulher.
 
 **Aba → tabela/figura do INCA → fonte primária.** A coluna "Citação no INCA" reproduz o rodapé ("Fonte: ...")
 da tabela ou figura no relatório; a entrada completa está na lista de referências do PDF.
@@ -119,11 +126,13 @@ Todas passaram na execução completa do notebook.
    linha sem IC é a do Maranhão, marcada como "IC sem limites na fonte".
 7. **Faixas:** todos os percentuais e limites de IC estão entre 0 e 100; taxas e contagens são > 0 e não têm
    valores ausentes.
-8. **Ordem de grandeza da população derivada:** a soma de `pop_feminina_estimada` das 27 UFs
-   (110.635.860) difere em +0,01% da população implícita na linha "Brasil" da Tabela 1 (110.625.188).
+8. **População (IBGE):** o arquivo tem as 19 faixas etárias e os três sexos esperados; homens + mulheres =
+   ambos os sexos em cada faixa, local e ano de 2020 a 2024; as 27 UFs têm os mesmos códigos IBGE da planilha
+   do projeto; e a soma das UFs é igual ao Brasil em cada faixa e ano. Em 2024, o Brasil tem 108.921.464
+   mulheres, das quais 23.321.779 (21,4%) têm de 50 a 69 anos.
 9. **Saídas:** `base_uf` tem 27 linhas e nenhum nulo; `exames_sus` tem 135 linhas, chave (UF, ano) única e
-   `exames_sus_2024` coincidente com a `base_uf`; `subgrupos` tem chave única. Cada CSV é relido após a
-   gravação para conferir shape e colunas.
+   `exames_sus_2024` e `razao_cobertura_sus_2024` coincidentes com a `base_uf`; `subgrupos` tem chave única.
+   Cada CSV é relido após a gravação para conferir shape e colunas.
 
 ## 4. Problemas da fonte (documentados, valores não corrigidos)
 
@@ -147,8 +156,10 @@ Todas passaram na execução completa do notebook.
 * **Períodos diferentes entre indicadores:** PNS 2013 e 2019; exames 2020–2024; tratamento 2020–2024
   (acumulado); mortalidade 2023; incidência estimada para cada ano de 2023–2025; mamógrafos dez/2024. As
   comparações entre indicadores na `base_uf` são, portanto, transversais e aproximadas.
-* **Casos estimados arredondados.** O INCA arredonda `n_casos` para múltiplos de 10, o que afeta a precisão
-  de `pop_feminina_estimada` nas UFs pequenas (por exemplo, Roraima tem 70 casos).
+* **Casos estimados arredondados.** O INCA arredonda `n_casos` para múltiplos de 10 (por exemplo, Roraima
+  tem 70 casos). Por isso a população não é mais deduzida da estimativa de incidência (seção 5.2).
+* **População projetada.** A população do IBGE é uma projeção (revisão 2024, já ajustada ao Censo 2022), e não
+  uma contagem. Para 2020 a 2024, é a referência oficial por UF, sexo e idade.
 
 ## 5. Transformações
 
@@ -156,8 +167,12 @@ Todas passaram na execução completa do notebook.
 
 * Leitura célula a célula com `openpyxl`, com correção das datas (seção 2) e descarte de colunas sem cabeçalho.
 * Conversão de tipos: contagens, `ano` e `cod_ibge` para inteiro; taxas, percentuais e IC para decimal.
+* **População (IBGE):** leitura com `pd.read_excel` a partir da 6ª linha (as 5 primeiras são título), remoção
+  dos espaços antes das faixas etárias (" 50-54"), filtro `SEXO == "Mulheres"`, anos de 2020 a 2024 e códigos
+  11 a 53 (UFs). Para cada UF e ano: `pop_feminina` = soma das 19 faixas; `pop_feminina_50_69` = soma de
+  50–54, 55–59, 60–64 e 65–69. A UF é ligada à planilha pelo código IBGE.
 
-### 5.2 `base_uf.csv` (27 × 21, formato largo)
+### 5.2 `base_uf.csv` (27 × 24, formato largo)
 
 1. **Filtro:** apenas linhas com `nivel == "uf"` de cada aba.
 2. **Base de identificação:** `uf_sigla`, `uf_nome`, `cod_ibge` e `regiao` da aba de incidência, mais
@@ -180,13 +195,28 @@ Todas passaram na execução completa do notebook.
 
 | Variável | Fórmula | Arredondamento |
 |---|---|---|
-| `pop_feminina_estimada` | `incid_casos / incid_taxa_bruta × 100.000` | inteiro |
-| `mamografos_por_100mil_mulheres` | `mamografos_em_uso_2024 / pop_feminina_estimada × 100.000` | 2 casas (calculado com a população não arredondada) |
+| `pop_feminina_2023`, `pop_feminina_2024` | mulheres de todas as idades no ano (IBGE) | inteiro |
+| `pop_feminina_50_69_2024` | mulheres de 50 a 69 anos em 2024 (IBGE) | inteiro |
+| `mamografos_por_100mil_mulheres_50_69` | `mamografos_em_uso_2024 / pop_feminina_50_69_2024 × 100.000` | 2 casas |
+| `razao_cobertura_sus_2024` | `exames_sus_2024 / (pop_feminina_50_69_2024 / 2) × 100` | 1 casa |
 | `var_cobertura_2013_2019` | `cobertura_pns_2019 − cobertura_pns_2013` (p.p.) | 1 casa |
 | `razao_mortalidade_incidencia` | `mort_taxa_ajustada_2023 / incid_taxa_ajustada` | 3 casas |
 
-   `pop_feminina_estimada` é aproximada: corresponde à população feminina de **todas as idades** usada pelo
-   INCA na estimativa, não à população-alvo do rastreamento (50–69 anos).
+   **Troca do denominador.** Até a versão anterior, a base trazia `pop_feminina_estimada`
+   (`incid_casos / incid_taxa_bruta × 100.000`), uma população de todas as idades deduzida da estimativa do
+   INCA, e `mamografos_por_100mil_mulheres`, calculado sobre ela. As duas colunas foram substituídas pelas
+   colunas acima, com a população do IBGE, por dois motivos:
+   * **Precisão:** como o INCA arredonda os casos para dezenas, a população deduzida diferia da do IBGE 2024
+     em até +20,2% (Amapá) e −10,2% (Roraima); a diferença mediana entre as UFs foi de +2,2%. O notebook
+     mostra essa comparação.
+   * **População-alvo:** o rastreamento é dirigido às mulheres de 50 a 69 anos, que são 21,4% das mulheres no
+     Brasil, mas só cerca de 16% no Norte e 23% no Sul e no Sudeste. Com todas as idades no denominador, os
+     indicadores por mulher misturavam oferta com estrutura etária.
+
+   A razão de cobertura do SUS segue o método do INCA: como a recomendação é um exame a cada 2 anos, metade
+   da população-alvo deveria ser rastreada por ano. Ela conta exames, e não mulheres, e só os do SUS.
+
+   A troca mudou resultados das análises (notebooks 04 e 05), registrados nas próprias interpretações.
 6. **Ordenação:** colunas na ordem do dicionário; linhas por região (Norte, Nordeste, Sudeste, Sul,
    Centro-Oeste) e, dentro de cada região, por sigla.
 
@@ -202,13 +232,16 @@ Todas passaram na execução completa do notebook.
 5. Diferença de estrutura entre os indicadores: `nunca_fez` tem só região e Brasil, e inclui a dimensão
    `total`, que `fez_ultimos_2_anos` não tem.
 
-### 5.4 `exames_sus_2020_2024.csv` (135 × 6, formato longo)
+### 5.4 `exames_sus_2020_2024.csv` (135 × 8, formato longo)
 
 1. **Filtro:** `nivel == "uf"` (as linhas de região e Brasil são descartadas, depois de usadas na
    conferência de totais).
-2. Acréscimo de `grupo_comparacao`.
-3. **Colunas:** `uf_sigla`, `uf_nome`, `regiao`, `grupo_comparacao`, `ano`, `n_mamografias_rastreamento_50_69`.
-4. **Ordenação:** região, sigla e ano.
+2. Acréscimo de `grupo_comparacao` e, por UF e ano, de `pop_feminina_50_69` (IBGE, mesmo ano dos exames).
+3. **Derivado:** `razao_cobertura_sus = n_mamografias_rastreamento_50_69 / (pop_feminina_50_69 / 2) × 100`,
+   1 casa decimal.
+4. **Colunas:** `uf_sigla`, `uf_nome`, `regiao`, `grupo_comparacao`, `ano`, `n_mamografias_rastreamento_50_69`,
+   `pop_feminina_50_69`, `razao_cobertura_sus`.
+5. **Ordenação:** região, sigla e ano.
 
 ## 6. Exclusões
 
@@ -223,9 +256,9 @@ tabelas (são tabelas de UF). Essas linhas foram usadas apenas nas conferências
 
 | Arquivo | Linhas × colunas |
 |---|---|
-| `dados/tratados/base_uf.csv` | 27 × 21 |
+| `dados/tratados/base_uf.csv` | 27 × 24 |
 | `dados/tratados/subgrupos_pns_2019.csv` | 551 × 10 |
-| `dados/tratados/exames_sus_2020_2024.csv` | 135 × 6 |
+| `dados/tratados/exames_sus_2020_2024.csv` | 135 × 8 |
 
 * Formato: CSV UTF-8, separador vírgula, ponto decimal e sem índice.
 * Caminhos relativos à pasta `notebooks/`, sem caminhos absolutos.
@@ -236,10 +269,11 @@ tabelas (são tabelas de UF). Essas linhas foram usadas apenas nas conferências
 
 ## 8. Ética
 
-* **Dados públicos e agregados:** todos os números vêm de seis fontes primárias oficiais de acesso aberto
+* **Dados públicos e agregados:** todos os números vêm de sete fontes primárias oficiais de acesso aberto
   (Estimativa 2023 de incidência e Atlas On-line de Mortalidade, do INCA; SIA/SUS, Painel-Oncologia e CNES,
-  do DATASUS; e PNS, do IBGE), obtidas a partir das tabelas compiladas pelo INCA no relatório público
-  *Controle do câncer de mama no Brasil: dados e números 2025* (seção 1).
+  do DATASUS; PNS e Projeções da População, do IBGE). As seis primeiras foram obtidas a partir das tabelas
+  compiladas pelo INCA no relatório público *Controle do câncer de mama no Brasil: dados e números 2025*, e a
+  população, diretamente do IBGE (seção 1).
 * **Sem dados pessoais:** a menor unidade é a UF (ou o subgrupo populacional da PNS por UF). Não há
   registros individuais, nomes, datas de nascimento nem qualquer dado que permita identificar pessoas. Por
   isso, a LGPD, que trata de dados pessoais, não incide sobre esta base.
